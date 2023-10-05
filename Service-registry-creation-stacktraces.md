@@ -1,8 +1,7 @@
 A sample of unique-looking service registry creation stack traces in Gradle:
 
 ```
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [CommandLineLogging] > 2 [NativeServices]    org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.launcher.cli.BuildActionsFactory.<init>(BuildActionsFactory.java:73)
         org.gradle.launcher.cli.DefaultCommandLineActionFactory.createBuildActionFactoryActionCreator(DefaultCommandLineActionFactory.java:109)
@@ -13,8 +12,7 @@ DefaultServiceRegistry
         org.gradle.launcher.cli.WelcomeMessageAction.execute(WelcomeMessageAction.java:96)
         org.gradle.launcher.cli.WelcomeMessageAction.execute(WelcomeMessageAction.java:40)
 
-Daemon client global services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+Daemon client global services > 1 [NativeServices] > 2 [DefaultServiceRegistry > 1 [CommandLineLogging] > 2 [NativeServices]]   org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.launcher.cli.BuildActionsFactory.createGlobalClientServices(BuildActionsFactory.java:182)
         org.gradle.launcher.cli.BuildActionsFactory.runBuildWithDaemon(BuildActionsFactory.java:130)
@@ -25,8 +23,7 @@ Daemon client global services
         org.gradle.launcher.cli.DebugLoggerWarningAction.execute(DebugLoggerWarningAction.java:74)
         org.gradle.launcher.cli.DebugLoggerWarningAction.execute(DebugLoggerWarningAction.java:30)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [Daemon client global services > 1 [NativeServices] > 2 [DefaultServiceRegistry > 1 [CommandLineLogging] > 2 [NativeServices]]]      org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.launcher.daemon.client.DaemonClientFactory.createBuildClientServices(DaemonClientFactory.java:38)
         org.gradle.launcher.cli.BuildActionsFactory.runBuildWithDaemon(BuildActionsFactory.java:131)
@@ -37,8 +34,7 @@ DefaultServiceRegistry
         org.gradle.launcher.cli.DebugLoggerWarningAction.execute(DebugLoggerWarningAction.java:74)
         org.gradle.launcher.cli.DebugLoggerWarningAction.execute(DebugLoggerWarningAction.java:30)
 
-DaemonClientServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DaemonClientServices > 1 [DefaultServiceRegistry > 1 [Daemon client global services > 1 [NativeServices] > 2 [DefaultServiceRegistry > 1 [CommandLineLogging] > 2 [NativeServices]]]]   org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.launcher.daemon.client.DaemonClientServicesSupport.<init>(DaemonClientServicesSupport.java:56)
         org.gradle.launcher.daemon.client.DaemonClientServices.<init>(DaemonClientServices.java:33)
@@ -49,9 +45,8 @@ DaemonClientServices
         org.gradle.launcher.cli.DefaultCommandLineActionFactory$ParseAndBuildAction.execute(DefaultCommandLineActionFactory.java:254)
         org.gradle.launcher.cli.DefaultCommandLineActionFactory$ParseAndBuildAction.execute(DefaultCommandLineActionFactory.java:230)
 
-Starting a Gradle Daemon (subsequent builds will be faster)
-cross session services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+Starting a Gradle Daemon, 1 stopped Daemon could not be reused, use --status for details
+cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]       org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.internal.session.CrossBuildSessionState.<init>(CrossBuildSessionState.java:76)
         org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter.execute(BuildSessionLifecycleBuildActionExecuter.java:60)
@@ -62,8 +57,7 @@ cross session services
         org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:39)
         org.gradle.tooling.internal.provider.SetupLoggingActionExecuter.execute(SetupLoggingActionExecuter.java:47)
 
-services for Gradle user home dir /Users/rafael/.gradle
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]      org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.internal.service.scopes.DefaultGradleUserHomeScopeServiceRegistry.getServicesFor(DefaultGradleUserHomeScopeServiceRegistry.java:89)
         org.gradle.internal.session.BuildSessionState.<init>(BuildSessionState.java:51)
@@ -74,20 +68,18 @@ services for Gradle user home dir /Users/rafael/.gradle
         org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:51)
         org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:39)
 
-default services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+default services        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:107)
         org.gradle.internal.instantiation.generator.DefaultInstantiatorFactory.defaultServiceRegistry(DefaultInstantiatorFactory.java:73)
         org.gradle.internal.instantiation.generator.DefaultInstantiatorFactory.<init>(DefaultInstantiatorFactory.java:57)
         org.gradle.internal.service.scopes.GlobalScopeServices.createInstantiatorFactory(GlobalScopeServices.java:232)
         org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
         org.gradle.internal.service.ReflectionBasedServiceMethod.invoke(ReflectionBasedServiceMethod.java:34)
-        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:936)
-        org.gradle.internal.service.DefaultServiceRegistry$FactoryService.createServiceInstance(DefaultServiceRegistry.java:863)
-        org.gradle.internal.service.DefaultServiceRegistry$ManagedObjectServiceProvider.getInstance(DefaultServiceRegistry.java:648)
+        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:957)
+        org.gradle.internal.service.DefaultServiceRegistry$FactoryService.createServiceInstance(DefaultServiceRegistry.java:884)
+        org.gradle.internal.service.DefaultServiceRegistry$ManagedObjectServiceProvider.getInstance(DefaultServiceRegistry.java:669)
 
-registry with no services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+registry with no services       org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:107)
         org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.<clinit>(DependencyInjectingInstantiator.java:39)
         org.gradle.internal.instantiation.generator.DefaultInstantiationScheme.<init>(DefaultInstantiationScheme.java:46)
@@ -96,10 +88,9 @@ registry with no services
         org.gradle.internal.service.scopes.GlobalScopeServices.createInstantiatorFactory(GlobalScopeServices.java:232)
         org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
         org.gradle.internal.service.ReflectionBasedServiceMethod.invoke(ReflectionBasedServiceMethod.java:34)
-        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:936)
+        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:957)
 
-build session services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.internal.session.BuildSessionState.<init>(BuildSessionState.java:57)
         org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter.execute(BuildSessionLifecycleBuildActionExecuter.java:61)
@@ -110,8 +101,7 @@ build session services
         org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:39)
         org.gradle.tooling.internal.provider.SetupLoggingActionExecuter.execute(SetupLoggingActionExecuter.java:47)
 
-build tree services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]       org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
         org.gradle.internal.buildtree.BuildTreeState.<init>(BuildTreeState.java:42)
         org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.execute(BuildTreeLifecycleBuildActionExecutor.java:63)
@@ -122,8 +112,7 @@ build tree services
         org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
         org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
 
-BuildScopeServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]      org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.internal.service.scopes.BuildScopeServices.<init>(BuildScopeServices.java:229)
         org.gradle.internal.build.AbstractBuildState.prepareServices(AbstractBuildState.java:51)
@@ -134,8 +123,7 @@ BuildScopeServices
         org.gradle.composite.internal.DefaultIncludedBuildRegistry.createRootBuild(DefaultIncludedBuildRegistry.java:87)
         org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:39)
 
-GradleScopeServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+GradleScopeServices > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]]    org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.internal.service.scopes.GradleScopeServices.<init>(GradleScopeServices.java:83)
         org.gradle.internal.service.scopes.BuildScopeServiceRegistryFactory.createFor(BuildScopeServiceRegistryFactory.java:36)
@@ -146,8 +134,7 @@ GradleScopeServices
         org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.doCreate(DependencyInjectingInstantiator.java:64)
         org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.newInstance(DependencyInjectingInstantiator.java:55)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.api.internal.artifacts.DefaultDependencyManagementServices.create(DefaultDependencyManagementServices.java:163)
         org.gradle.api.internal.initialization.DefaultScriptHandlerFactory.create(DefaultScriptHandlerFactory.java:56)
@@ -158,8 +145,7 @@ DefaultServiceRegistry
         org.gradle.initialization.RootBuildCacheControllerSettingsProcessor.process(RootBuildCacheControllerSettingsProcessor.java:46)
         org.gradle.initialization.BuildOperationSettingsProcessor$2.call(BuildOperationSettingsProcessor.java:49)
 
-SettingsScopeServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+SettingsScopeServices > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]]  org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.internal.service.scopes.SettingsScopeServices.<init>(SettingsScopeServices.java:50)
         org.gradle.initialization.SettingsFactory$SettingsServiceRegistryFactory.createFor(SettingsFactory.java:80)
@@ -170,8 +156,7 @@ SettingsScopeServices
         org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.doCreate(DependencyInjectingInstantiator.java:64)
         org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.newInstance(DependencyInjectingInstantiator.java:55)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:99)
         org.gradle.configuration.BuildOperationScriptPlugin$1.run(BuildOperationScriptPlugin.java:68)
@@ -182,8 +167,7 @@ DefaultServiceRegistry
         org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
         org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.api.internal.artifacts.DefaultDependencyManagementServices.create(DefaultDependencyManagementServices.java:163)
         org.gradle.plugin.internal.PluginUsePluginServiceRegistry$BuildScopeServices$1.create(PluginUsePluginServiceRegistry.java:130)
@@ -194,8 +178,7 @@ DefaultServiceRegistry
         org.gradle.plugin.use.internal.DefaultPluginRequestApplicator.applyPlugins(DefaultPluginRequestApplicator.java:97)
         org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:119)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.api.internal.artifacts.DefaultDependencyManagementServices.create(DefaultDependencyManagementServices.java:163)
         org.gradle.plugin.internal.PluginUsePluginServiceRegistry$BuildScopeServices$1.create(PluginUsePluginServiceRegistry.java:130)
@@ -206,8 +189,7 @@ DefaultServiceRegistry
         org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:119)
         org.gradle.configuration.BuildOperationScriptPlugin$1.run(BuildOperationScriptPlugin.java:68)
 
-BuildScopeServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]      org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.internal.service.scopes.BuildScopeServices.<init>(BuildScopeServices.java:229)
         org.gradle.internal.build.AbstractBuildState.prepareServices(AbstractBuildState.java:51)
@@ -218,8 +200,7 @@ BuildScopeServices
         org.gradle.composite.internal.DefaultIncludedBuildRegistry.registerBuild(DefaultIncludedBuildRegistry.java:233)
         org.gradle.composite.internal.DefaultIncludedBuildRegistry.addIncludedBuild(DefaultIncludedBuildRegistry.java:112)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:99)
         org.gradle.configuration.BuildOperationScriptPlugin.apply(BuildOperationScriptPlugin.java:62)
@@ -230,8 +211,7 @@ DefaultServiceRegistry
         org.gradle.initialization.BuildOperationSettingsProcessor$2.call(BuildOperationSettingsProcessor.java:49)
         org.gradle.initialization.BuildOperationSettingsProcessor$2.call(BuildOperationSettingsProcessor.java:46)
 
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.api.internal.artifacts.DefaultDependencyManagementServices.create(DefaultDependencyManagementServices.java:163)
         org.gradle.internal.management.DefaultDependencyResolutionManagement.lambda$new$0(DefaultDependencyResolutionManagement.java:91)
@@ -242,8 +222,7 @@ DefaultServiceRegistry
         org.gradle.initialization.DefaultSettings.preventFromFurtherMutation(DefaultSettings.java:382)
         org.gradle.initialization.SettingsEvaluatedCallbackFiringSettingsProcessor.process(SettingsEvaluatedCallbackFiringSettingsProcessor.java:37)
 
-ProjectScopeServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+ProjectScopeServices > 1 [GradleScopeServices > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.internal.service.scopes.ProjectScopeServices.<init>(ProjectScopeServices.java:113)
         org.gradle.api.internal.project.ProjectLifecycleController.lambda$createMutableModel$0(ProjectLifecycleController.java:71)
@@ -256,20 +235,18 @@ ProjectScopeServices
 
 
 > Configure project :dumper-plugin
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+DefaultServiceRegistry > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]] org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
         org.gradle.api.internal.artifacts.DefaultDependencyManagementServices.create(DefaultDependencyManagementServices.java:163)
         org.gradle.api.internal.initialization.DefaultScriptHandlerFactory.create(DefaultScriptHandlerFactory.java:56)
         org.gradle.internal.service.scopes.ProjectScopeServices.createScriptHandler(ProjectScopeServices.java:231)
         org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
         org.gradle.internal.service.ReflectionBasedServiceMethod.invoke(ReflectionBasedServiceMethod.java:34)
-        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:936)
-        org.gradle.internal.service.DefaultServiceRegistry$FactoryService.createServiceInstance(DefaultServiceRegistry.java:863)
-        org.gradle.internal.service.DefaultServiceRegistry$ManagedObjectServiceProvider.getInstance(DefaultServiceRegistry.java:648)
+        org.gradle.internal.service.DefaultServiceRegistry$FactoryMethodService.invokeMethod(DefaultServiceRegistry.java:957)
+        org.gradle.internal.service.DefaultServiceRegistry$FactoryService.createServiceInstance(DefaultServiceRegistry.java:884)
+        org.gradle.internal.service.DefaultServiceRegistry$ManagedObjectServiceProvider.getInstance(DefaultServiceRegistry.java:669)
 
-Configured project services for ':'
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
+Configured project services for ':' > 1 [ProjectScopeServices > 1 [GradleScopeServices > 1 [BuildScopeServices > 1 [build tree services > 1 [build session services > 1 [services for Gradle user home dir /Users/rafael/.gradle > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]] > 2 [cross session services > 1 [DaemonServices > 1 [NativeServices] > 2 [CommandLineLogging]]]]]]]]       org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:136)
         org.gradle.execution.ProjectExecutionServices.<init>(ProjectExecutionServices.java:70)
         org.gradle.execution.ProjectExecutionServiceRegistry$1.load(ProjectExecutionServiceRegistry.java:42)
         org.gradle.execution.ProjectExecutionServiceRegistry$1.load(ProjectExecutionServiceRegistry.java:39)
@@ -280,74 +257,29 @@ Configured project services for ':'
         org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
         org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
 
-default services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:107)
-        org.gradle.internal.instantiation.generator.DefaultInstantiatorFactory.defaultServiceRegistry(DefaultInstantiatorFactory.java:73)
-        org.gradle.internal.instantiation.generator.DefaultInstantiatorFactory.<init>(DefaultInstantiatorFactory.java:57)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:65)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:44)
-        org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:113)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:65)
+Applied dumper.DumperSettingsPlugin@633a5ef1 to settings 'service-registries-and-scopes'
+ - registry: SettingsScopeServices
+             - registry: BuildScopeServices
+                         - registry: build tree services
+                                     - registry: build session services
+                                                     - registry: services for Gradle user home dir /Users/rafael/.gradle
+                                                                 - registry: DaemonServices
+                                                                             - registry: NativeServices
+                                                                             - registry: CommandLineLogging
+                                                     - registry: cross session services
 
-registry with no services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:107)
-        org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.<clinit>(DependencyInjectingInstantiator.java:39)
-        org.gradle.internal.instantiation.generator.DefaultInstantiationScheme.<init>(DefaultInstantiationScheme.java:46)
-        org.gradle.internal.instantiation.generator.DefaultInstantiationScheme.<init>(DefaultInstantiationScheme.java:41)
-        org.gradle.internal.instantiation.generator.DefaultInstantiatorFactory.<init>(DefaultInstantiatorFactory.java:65)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:65)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:44)
-        org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:113)
+> Configure project :
+Applied dumper.DumperProjectPlugin@32e23b21 to root project 'service-registries-and-scopes'
+ - registry: ProjectScopeServices
+             - registry: GradleScopeServices
+                         - registry: BuildScopeServices
+                                     - registry: build tree services
+                                                 - registry: build session services
+                                                                 - registry: services for Gradle user home dir /Users/rafael/.gradle
+                                                                             - registry: DaemonServices
+                                                                                         - registry: NativeServices
+                                                                                         - registry: CommandLineLogging
+                                                                 - registry: cross session services
 
-worker-action-services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:67)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:44)
-        org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:113)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:65)
-
-worker daemon services
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.internal.service.ServiceRegistryBuilder.build(ServiceRegistryBuilder.java:50)
-        org.gradle.workers.internal.WorkerDaemonServer.createWorkerDaemonServices(WorkerDaemonServer.java:88)
-        org.gradle.workers.internal.WorkerDaemonServer.<init>(WorkerDaemonServer.java:74)
-        org.gradle.internal.instantiation.generator.AsmBackedClassGenerator$InvokeConstructorStrategy.newInstance(AsmBackedClassGenerator.java:2097)
-        org.gradle.internal.instantiation.generator.AbstractClassGenerator$GeneratedClassImpl$GeneratedConstructorImpl.newInstance(AbstractClassGenerator.java:524)
-        org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.doCreate(DependencyInjectingInstantiator.java:64)
-        org.gradle.internal.instantiation.generator.DependencyInjectingInstantiator.newInstance(DependencyInjectingInstantiator.java:55)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:72)
-        org.gradle.process.internal.worker.request.WorkerAction.execute(WorkerAction.java:44)
-
-
-> Task :dumper-plugin:compileGroovy
-DefaultServiceRegistry
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:89)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:65)
-
-WorkerServices
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:111)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker$WorkerServices.<init>(SystemApplicationClassLoaderWorker.java:181)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:92)
-        org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:65)
-
-worker file services for /Users/rafael/.gradle/workers
-        org.gradle.internal.service.DefaultServiceRegistry.<init>(DefaultServiceRegistry.java:133)
-        org.gradle.workers.internal.WorkerDaemonServer$WorkerProjectServices.<init>(WorkerDaemonServer.java:165)
-        org.gradle.workers.internal.WorkerDaemonServer.run(WorkerDaemonServer.java:94)
-        org.gradle.workers.internal.WorkerDaemonServer.run(WorkerDaemonServer.java:65)
-        org.gradle.process.internal.worker.request.WorkerAction$1.call(WorkerAction.java:138)
-        org.gradle.process.internal.worker.child.WorkerLogEventListener.withWorkerLoggingProtocol(WorkerLogEventListener.java:41)
-        org.gradle.process.internal.worker.request.WorkerAction.lambda$run$0(WorkerAction.java:135)
-        org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
-        org.gradle.process.internal.worker.request.WorkerAction.run(WorkerAction.java:127)
-        org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
 
 ```
