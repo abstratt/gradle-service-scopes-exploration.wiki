@@ -1,1 +1,1 @@
-Welcome to the gradle-service-scopes-exploration wiki!
+Check out pages on the side bar.
